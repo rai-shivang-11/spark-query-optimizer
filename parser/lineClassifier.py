@@ -63,7 +63,7 @@ NODE_PATTERNS = [
     
 CODEGEN_PREFIX = re.compile(r"^\*\((\d+)\)\s+")
 
-def classify_line(raw: str) -> Tuple[str, Optional[int], dict]:
+def lineClassifier(raw: str) -> Tuple[str, Optional[int], dict]:
     """Returns (node_type, codegen_stage, attributes)."""
     # strip the tree connector characters
     stripped = raw.lstrip(" +-")                                                            #removes any leading ' ', '+', or '-' from the left side of the string

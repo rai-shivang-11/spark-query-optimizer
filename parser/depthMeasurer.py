@@ -1,4 +1,4 @@
-def depth_measurer(line):
+def depthMeasurer(line):
     i = 0
     while i < len(line) and line[i] == ' ':
         i += 1
