@@ -63,6 +63,12 @@ NODE_PATTERNS = [
     
 CODEGEN_PREFIX = re.compile(r"^\*\((\d+)\)\s+")
 
+STATS_PATTERN = re.compile(
+    r"Statistics\(sizeInBytes=([0-9.]+)\s*([KMGT]?B),\s*rowCount=(\d+)"
+)
+
+SIZE_MULTIPLIERS = {"B": 1, "KB": 1024, "MB": 1024**2, "GB": 1024**3, "TB": 1024**4}
+
 def lineClassifier(raw: str) -> Tuple[str, Optional[int], dict]:
     """Returns (node_type, codegen_stage, attributes)."""
     # strip the tree connector characters
@@ -74,6 +80,17 @@ def lineClassifier(raw: str) -> Tuple[str, Optional[int], dict]:
     if cg_match:
         codegen_stage = int(cg_match.group(1))
         stripped = stripped[cg_match.end():]                                                #.end() returns the index just after the macth ends, hence it ius used for slicing
+    
+    # extract stats - stats come in a different line in explain('cost') output, need to rethink the logic
+    # estimated_rows = None
+    # estimated_size_bytes = None
+    # estimate_match = STATS_PATTERN.search(stripped)
+    # if estimate_match:
+    #     estimated_rows = int(estimate_match.group(3))
+    #     estimated_bytes = float(estimate_match.group(1))
+    #     estimated_unit = estimate_match.group(2)
+
+    #     estimated_size_bytes = estimated_bytes * SIZE_MULTIPLIERS.get(estimated_bytes,1)
 
     for node_type, pattern, extractor in NODE_PATTERNS:
         m = pattern.search(stripped)                                                        #.search only looks for the pattern anywhere in the string
