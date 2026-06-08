@@ -12,7 +12,7 @@ NODE_PATTERNS = [
             "left_keys": [k.strip() for k in m.group(1).split(",")],
             "right_keys": [k.strip() for k in m.group(2).split(",")],
             "join_type": m.group(3),
-        }
+        }                                                                          # The curly braces are there so that lamba function returns a dictionary
     ),
     (
         "SortMergeJoin",
@@ -33,7 +33,7 @@ NODE_PATTERNS = [
         }
     ),
     (
-        "FileScan",
+        "FileScan",#.match only looks for the pattern at the start of the string
         re.compile(r"FileScan\s+(\w+)\s+([\w.]+)\[(.+?)\]"),
         lambda m: {
             "format": m.group(1),         # parquet, orc, csv, etc.
@@ -60,26 +60,27 @@ NODE_PATTERNS = [
         lambda m: {"mode": m.group(1)}
     ),
 ]
-
+    
 CODEGEN_PREFIX = re.compile(r"^\*\((\d+)\)\s+")
 
 def classify_line(raw: str) -> Tuple[str, Optional[int], dict]:
     """Returns (node_type, codegen_stage, attributes)."""
     # strip the tree connector characters
-    stripped = raw.lstrip(" +-")
+    stripped = raw.lstrip(" +-")                                                            #removes any leading ' ', '+', or '-' from the left side of the string
 
     # extract codegen stage
     codegen_stage = None
-    cg_match = CODEGEN_PREFIX.match(stripped)
+    cg_match = CODEGEN_PREFIX.match(stripped)                                               #.match only looks for the pattern at the start of the string 
     if cg_match:
         codegen_stage = int(cg_match.group(1))
-        stripped = stripped[cg_match.end():]                                        #.end() returns the index just after the macth ends, hence it ius used for slicing
+        stripped = stripped[cg_match.end():]                                                #.end() returns the index just after the macth ends, hence it ius used for slicing
 
     for node_type, pattern, extractor in NODE_PATTERNS:
-        m = pattern.search(stripped)
+        m = pattern.search(stripped)                                                        #.search only looks for the pattern anywhere in the string
         if m:
-            return node_type, codegen_stage, extractor(m)
+            return node_type, codegen_stage, extractor(m)     
 
-    # unknown node — preserve the type name as best we can
-    first_word = stripped.split("(")[0].split("[")[0].strip()                       #extracts the first before any paranthesis if no match is found
-    return first_word or "Unknown", codegen_stage, {}
+    # if no pattern is found, return the first word
+    first_word = stripped.split("(")[0].split("[")[0].strip()                               #extracts the first before any paranthesis if no match is found
+    return first_word or "Unknown", codegen_stage, {}                
+

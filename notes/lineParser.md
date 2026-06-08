@@ -21,28 +21,7 @@
 
 ## Q4: Isn't the carat symbol (^) used for negation?
 
-* Answer: Yes------------------------------
-Propose how you would like to expand your documentation repository: I can show you how to bundle these exact functions into a robust Python Class wrapper, or write a simulated stream parser loop that processes a multi-line log file step-by-step. Which layout should we look at next?
-
-[1] [https://docs.asterisk.org](https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/Dialplan_Functions/REGEX/)
-[2] [https://www.besanttechnologies.com](https://www.besanttechnologies.com/sql-regex)
-[3] [https://pymotw.com](https://pymotw.com/2/re/)
-[4] [https://www.datacamp.com](https://www.datacamp.com/tutorial/regex-r-regular-expressions-guide)
-[5] [https://blog.appsignal.com](https://blog.appsignal.com/2025/01/15/how-to-use-regular-expressions-in-python.html)
-[6] [https://chortle.ccsu.edu](https://chortle.ccsu.edu/finiteautomata/Section10/sect10_12.html)
-[7] [https://www.pythontutorial.net](https://www.pythontutorial.net/python-regex/python-regex-sets-ranges/)
-[8] [https://www.panix.com](https://www.panix.com/~elflord/unix/grep.html)
-[9] [https://programminghistorian.org](https://programminghistorian.org/en/lessons/cleaning-ocrd-text-with-regular-expressions)
-[10] [https://uofabioinformaticshub.github.io](https://uofabioinformaticshub.github.io/BASH-Intro/notes/3_sed_awk_grep.html)
-[11] [https://www.zytrax.com](https://www.zytrax.com/tech/web/regex.htm)
-[12] [https://algo.monster](https://algo.monster/liteproblems/1404)
-[13] [https://www.naukri.com](https://www.naukri.com/code360/library/regex-and-range-in-ruby)
-[14] [https://www.regexbuddy.com](https://www.regexbuddy.com/manual.html#options)
-[15] [https://truelogic.org](https://truelogic.org/wordpress/2018/03/04/python-2-7-fundamentals-collections-strings/)
-[16] [https://www.regular-expressions.info](https://www.regular-expressions.info/java.html)
-[17] [https://go.lightnode.com](https://go.lightnode.com/resources/regex-tool)
-[18] [https://www.cliffsnotes.com](https://www.cliffsnotes.com/study-notes/16934907)
-, but only when it is inside square brackets [^...]. Its meaning changes completely based on placement:
+* Answer: Yes, but only when it is inside square brackets [^...]. Its meaning changes completely based on placement:
 * Outside Brackets (^File): Acts as a positional anchor meaning "Start of the line." The line must begin with that exact pattern.
    * Inside Brackets ([^0-9]): Acts as a logical operator meaning "Not / Negative." It matches any character except the ones listed in the set. [7, 8, 9, 10, 11] 
 
