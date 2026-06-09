@@ -6,7 +6,7 @@ class planNode:
     node_type: str                          # these are type hints
     raw_text: str                           # Normally these do nothing code wise, it just makes the programmer understand which values to expect
     depth: int                              # but dataflows uses these type hints to create the constructor
-    codegen_stage: Optional[int] = None     # by default it will revert to None (unsure if None is to be added or not)
+    codegen_stage: Optional[int]            # by default it will revert to None (unsure if None is to be added or not)
     attributes: dict
     children: list
     parent: Optional['planNode'] = field(default=None, repr= False)  # repr = represntation and it set to false to avoid an infinite recursion; field use to assign atributes to object

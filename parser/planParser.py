@@ -1,6 +1,6 @@
-from planNode import planNode
-from lineClassifier import lineClassifier
-from depthMeasurer import depthMeasurer
+from .planNode import planNode
+from .lineClassifier import lineClassifier
+from .depthMeasurer import depthMeasurer
 from typing import Tuple
 
 def planParser(explain_output: str):
@@ -17,7 +17,7 @@ def planParser(explain_output: str):
 
     plan = []
 
-    for j, plan_lines in lines[physical_start:]:
+    for plan_lines in lines[physical_start:]:
         if plan_lines.strip().startswith('=='):
             break
         if plan_lines.strip():
@@ -34,7 +34,7 @@ def planParser(explain_output: str):
         node, codegen, attrs = lineClassifier(raw_lines)
 
         node = planNode(
-            node= node,
+            node_type= node,
             raw_text= raw_lines,
             depth= depth,
             codegen_stage= codegen,
